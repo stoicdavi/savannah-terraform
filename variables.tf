@@ -14,7 +14,7 @@ variable "environment" {
 variable "project_name" {
     description = "The name of the project"
     type = string
-    default = "savannah-terraform-lab"
+    default = "savannah"
 }
 
 variable "vpc_cidr" {
