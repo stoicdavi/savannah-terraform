@@ -12,3 +12,13 @@ output "vpc_arn" {
   description = "The ARN of the VPC"
   value       = aws_vpc.savannah_vpc.arn
 }
+
+output "public_subnet_cidr" {
+  description = "The CIDR block of the public subnet"
+  value       = aws_subnet.public_subnet.cidr_block
+}
+
+output "public_availability_zone" {
+  description = "The availability zone of the public subnet"
+  value       = aws_subnet.public_subnet.availability_zone
+}
