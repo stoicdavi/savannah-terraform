@@ -24,3 +24,11 @@ resource "aws_subnet" "public_subnet" {
     Name = "${var.project_name}-${var.environment}-public-subnet"
   }
 }
+
+resource "aws_internet_gateway" "savannah_igw" {
+  vpc_id = aws_vpc.savannah_vpc.id
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-igw"
+  }
+}

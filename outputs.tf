@@ -18,7 +18,12 @@ output "public_subnet_cidr" {
   value       = aws_subnet.public_subnet.cidr_block
 }
 
-output "public_availability_zone" {
+output "public_subnet_availability_zone" {
   description = "The availability zone of the public subnet"
   value       = aws_subnet.public_subnet.availability_zone
+}
+
+output "internet_gateway_arn" {
+  description = "The ARN of the internet gateway"
+  value       = aws_internet_gateway.savannah_igw.arn
 }
