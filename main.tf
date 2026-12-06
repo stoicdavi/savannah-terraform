@@ -32,3 +32,11 @@ resource "aws_internet_gateway" "savannah_igw" {
     Name = "${var.project_name}-${var.environment}-igw"
   }
 }
+
+resource "aws_route_table" "public_rt" {
+    vpc_id = aws_vpc.savannah_vpc.id
+
+    tags = {
+      Name = "${var.project_name}-${var.environment}-public-rt"
+    }
+}
