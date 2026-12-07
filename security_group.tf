@@ -9,13 +9,23 @@ resource "aws_security_group" "ssh_sg" {
   }
 }
 
-resource "aws_security_group_rule" "ssh_ingress" {
+resource "aws_vpc_security_group_ingress_rule" "ssh_ingress" {
   security_group_id = aws_security_group.ssh_sg.id
 
   description = "Allow SSH access from the a trusted IPv4"
-  type        = "ingress"
   from_port   = 22
   to_port     = 22
-  protocol    = "tcp"
-  cidr_blocks = [var.ssh_allowed_cidr]
+  ip_protocol = "tcp"
+  cidr_ipv4 = var.ssh_allowed_cidr
 }
+
+resource "aws_vpc_security_group_ingress_rule" "http" {
+  security_group_id = aws_security_group.ssh_sg.id
+
+  ip_protocol = "tcp"
+  description = "Allow HTTP access from the a trusted IPv4"
+  from_port   = 80
+  to_port     = 80
+  cidr_ipv4   = "0.0.0.0/0"
+}
+

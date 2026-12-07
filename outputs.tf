@@ -43,4 +43,23 @@ output "public_route_table_association_id" {
   description = "ID of the public subnet route table association"
   value       = aws_route_table_association.public_rt_assoc.id
 }
-    
+
+output "ssh_security_group_id" {
+  description = "The ID of the SSH security group"
+  value       = aws_security_group.ssh_sg.id
+}
+
+output "ssh_security_group_name" {
+  description = "The name of the SSH security group"
+  value       = aws_security_group.ssh_sg.name
+}
+
+output "ssh_ingress_rule_id" {
+  description = "The ID of the SSH ingress rule"
+  value       = aws_vpc_security_group_ingress_rule.ssh_ingress.id
+}
+
+output "http_ingress_rule_id" {
+  description = "The ID of the HTTP ingress rule"
+  value       = aws_vpc_security_group_ingress_rule.http.id
+}
