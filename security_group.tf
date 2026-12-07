@@ -16,7 +16,7 @@ resource "aws_vpc_security_group_ingress_rule" "ssh_ingress" {
   from_port   = 22
   to_port     = 22
   ip_protocol = "tcp"
-  cidr_ipv4 = var.ssh_allowed_cidr
+  cidr_ipv4   = var.ssh_allowed_cidr
 }
 
 resource "aws_vpc_security_group_ingress_rule" "http" {
@@ -29,3 +29,9 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
   cidr_ipv4   = "0.0.0.0/0"
 }
 
+resource "aws_vpc_security_group_egress_rule" "outbound" {
+  security_group_id = aws_security_group.ssh_sg.id
+  description       = "Allow all outbound IPv4 traffic"
+  ip_protocol       = "-1"
+  cidr_ipv4         = "0.0.0.0/0"
+}
