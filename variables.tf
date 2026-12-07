@@ -54,3 +54,14 @@ variable "public_key_path" {
   default     = "~/.ssh/terraform-aws-lab.pub"
 
 }
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t3.micro"
+}
+variable "instance_name" {
+  description = "The name of the EC2 instance"
+  type        = string
+  default     = "savannah-instance"
+}

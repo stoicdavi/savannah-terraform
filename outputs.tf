@@ -74,3 +74,18 @@ output "ec2_key_pair_fingerprint" {
   description = "The fingerprint of the EC2 SSH key pair"
   value       = aws_key_pair.ssh_key.fingerprint
 }
+
+output "ec2_instance_id" {
+  description = "The ID of the EC2 instance"
+  value       = aws_instance.web-server.id
+}
+
+output "ec2_instance_public_ip" {
+  description = "The public IP address of the EC2 instance"
+  value       = aws_instance.web-server.public_ip
+}
+
+output "web_application_url" {
+  description = "The URL of the web application"
+  value       = "http://${aws_instance.web-server.public_ip}"
+}
