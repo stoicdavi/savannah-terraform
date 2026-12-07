@@ -27,3 +27,20 @@ output "internet_gateway_arn" {
   description = "The ARN of the internet gateway"
   value       = aws_internet_gateway.savannah_igw.arn
 }
+
+
+output "public_route_table_id" {
+  description = "ID of the public route table"
+  value       = aws_route_table.public_rt.id
+}
+
+output "public_internet_route_destination" {
+  description = "Destination CIDR of the internet route"
+  value       = aws_route.public_route.destination_cidr_block
+}
+
+output "public_route_table_association_id" {
+  description = "ID of the public subnet route table association"
+  value       = aws_route_table_association.public_rt_assoc.id
+}
+    

@@ -34,17 +34,17 @@ resource "aws_internet_gateway" "savannah_igw" {
 }
 
 resource "aws_route_table" "public_rt" {
-    vpc_id = aws_vpc.savannah_vpc.id
+  vpc_id = aws_vpc.savannah_vpc.id
 
-    tags = {
-      Name = "${var.project_name}-${var.environment}-public-rt"
-    }
+  tags = {
+    Name = "${var.project_name}-${var.environment}-public-rt"
+  }
 }
 
 resource "aws_route" "public_route" {
-    route_table_id         = aws_route_table.public_rt.id
-    destination_cidr_block = "0.0.0.0/0"
-    gateway_id             = aws_internet_gateway.savannah_igw.id
+  route_table_id         = aws_route_table.public_rt.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.savannah_igw.id
 }
 
 resource "aws_route_table_association" "public_rt_assoc" {
