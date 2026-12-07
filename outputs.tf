@@ -63,3 +63,14 @@ output "http_ingress_rule_id" {
   description = "The ID of the HTTP ingress rule"
   value       = aws_vpc_security_group_ingress_rule.http.id
 }
+
+
+output "ec2_ssh_key_pair_name" {
+  description = "The name of the EC2 SSH key pair"
+  value       = aws_key_pair.ssh_key.key_name
+}
+
+output "ec2_key_pair_fingerprint" {
+  description = "The fingerprint of the EC2 SSH key pair"
+  value       = aws_key_pair.ssh_key.fingerprint
+}

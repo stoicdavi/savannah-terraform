@@ -39,3 +39,18 @@ variable "ssh_allowed_cidr" {
     error_message = "Provide a valid IPv4 CIDR block, for example 200.0.11.10/32"
   }
 }
+
+
+variable "ssh_key_name" {
+  description = "EC2 SSH key pair name"
+  type        = string
+  default     = "terraform-aws-lab-key"
+
+}
+
+variable "public_key_path" {
+  description = "Local filesystem path to the public key file"
+  type        = string
+  default     = "~/.ssh/terraform-aws-lab.pub"
+
+}
